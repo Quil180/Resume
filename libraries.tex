@@ -5,6 +5,7 @@
 \usepackage[usenames,dvipsnames]{color}
 \usepackage{verbatim}
 \usepackage{enumitem}
+\usepackage{xparse}
 \usepackage[hidelinks]{hyperref}
 \usepackage{fancyhdr}
 \usepackage[english]{babel}
@@ -59,8 +60,10 @@
   #2%
   \EndAccSupp{}%
 }
-% "Employer | Location", or just "Employer" when no location is given.
-\newcommand{\atsEmployer}[2]{#1\if\relax\detokenize{#2}\relax\else\ | #2\fi}
+% "Employer | Location" for the ATS text layer. Used by both
+% \resumeSubheading and \resumeSubheadingContinue, so a continued role's
+% ActualText string always carries the employer and location.
+\newcommand{\atsEmployer}[2]{#1\ |\ #2}
 % Employer of the most recent \resumeSubheading, reused by
 % \resumeSubheadingContinue so a continued role still parses with one.
 \newcommand{\atsEmployerName}{}
@@ -100,11 +103,15 @@
     \end{tabular*}\vspace{-7pt}
 }
 
-\newcommand{\resumeProjectHeading}[3]{
+% xparse's O{} is the robust optional-argument reader: with a plain
+% \newcommand [3][], a call supplying fewer braced groups silently skips
+% the optional slot, shifting the title into #2 and the date into #3.
+\NewDocumentCommand{\resumeProjectHeading}{O{} m m}
+{
     \item
-    \atsText{#1 -- #3 | #2}{%
+    \atsText{#2\ifblank{#1}{}{ -- #1} | #3}{%
     \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-			\small#1 -- \small #3 & #2 \\
+      \small#2\ifblank{#1}{}{ -- \textit{\small#1}} & {\small #3} \\
     \end{tabular*}}\vspace{-7pt}
 }
 

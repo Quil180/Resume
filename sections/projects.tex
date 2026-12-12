@@ -2,8 +2,8 @@
     \resumeSubHeadingListStart
 
       \resumeProjectHeading
+        [Group Project]
         {\textbf{KnightCore -- RISC-V SoC -- 2025 AMD Hardware Competition}}{Apr 2025 -- Aug 2025}
-				{Group Project}
         \resumeItemListStart
 					\resumeItem{Built a coverage-driven Python (Cocotb) testbench for a 32-bit RISC-V SoC (RV32I), pairing a golden reference model and self-checking scoreboard to verify RTL state across constrained-random instruction streams.}
           \resumeItem{Developed a directed/constrained-random test suite targeting arithmetic corner cases, data hazards, and branch prediction logic across all RV32I instructions, closing functional testplan targets and isolating 5 critical RTL bugs prior to synthesis.}
@@ -25,17 +25,16 @@
 				  %     \resumeItem{Architected the system to effectively support dynamic loading of plugins, enabling flexible extension of functionality with minimal modification to the application’s core components and overall structure.}
 				  %   \resumeItemListEnd
 
-				 \resumeProjectHeading
-				    {\textbf{2025 SouthEastCon Robotics Competition -- Embedded Software Lead}}{Sep 2024 -- Apr 2025}
-            {Group Project}
+			 \resumeProjectHeading
+			    {\textbf{2025 SouthEastCon Robotics Competition -- Embedded Software Lead}}{Sep 2024 -- Apr 2025}
 				    \resumeItemListStart
 				    \resumeItem{Built CI/CD pipelines for automated testing and deployment and implemented HIL testing for early hardware validation, while managing Git/GitHub workflows, branching strategies, and code reviews for team consistency.}
 				    \resumeItem{Led the embedded software pipeline using ROS2, enabling low-latency control between modular hardware and decision nodes, which was then validated via Gazebo/OpenCV, contributing to 1st place in Design and 2nd place in Performance.}
 				    \resumeItemListEnd
 
-			  \resumeProjectHeading
-			    {\textbf{CyndaQuil Compiler/Language}}{Sep 2024 -- Jan 2025}
-          {Solo Project}
+  \resumeProjectHeading
+    [Solo Project]
+    {\textbf{CyndaQuil Compiler/Language}}{Sep 2024 -- Jan 2025}
 			    \resumeItemListStart
           \resumeItem{Built a C++20 compiler (ember) from a formal LaTeX CFG spec, implementing a lexer, precedence-climbing parser, and 4 MB arena-allocated AST with fail-fast checks on malformed tokens, delimiters, and expressions.}
           \resumeItem{Engineered a visitor-based x86-64 codegen and CMake/NASM/GNU ld pipeline producing ELF64 Linux binaries, enforcing compile-time symbol checks and deterministic stack-offset tracking across nested lexical scopes.}
